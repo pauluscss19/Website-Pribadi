@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulus Calep Sandria - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-size: 2rem;
+            color: #00d9ff;
+            text-shadow: 0 0 20px #00d9ff, 0 0 40px #00d9ff;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid #00d9ff;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #00d9ff;
+            text-shadow: 0 0 10px #00d9ff;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00d9ff;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #00d9ff;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 5% 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 100, 255, 0.1) 0%, transparent 50%);
+            animation: moveGradient 10s ease-in-out infinite;
+        }
+
+        @keyframes moveGradient {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 1;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, #00d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #00d9ff); }
+            to { filter: drop-shadow(0 0 20px #00d9ff); }
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: #00d9ff;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .hero-image {
+            flex: 0 0 350px;
+            z-index: 1;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            border: 3px solid #00d9ff;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #00d9ff;
+            color: #00d9ff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            margin-right: 1rem;
+        }
+
+        .btn:hover {
+            background: #00d9ff;
+            color: #000;
+            box-shadow: 0 0 20px #00d9ff;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #00d9ff;
+            text-shadow: 0 0 10px #00d9ff;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        /* Education & Experience */
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: rgba(0, 217, 255, 0.05);
+            border-left: 3px solid #00d9ff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateX(10px);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .timeline-item h3 {
+            color: #00d9ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            margin-left: 1.5rem;
+            color: #ccc;
+        }
+
+        .timeline-item li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: rgba(0, 217, 255, 0.05);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #00d9ff;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .skill-card h3 {
+            color: #00d9ff;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            color: #ccc;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(0, 217, 255, 0.05);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #00d9ff;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .project-card h3 {
+            color: #00d9ff;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            color: #00d9ff;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Contact */
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-item {
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+
+        .contact-item a {
+            color: #00d9ff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-item a:hover {
+            text-shadow: 0 0 10px #00d9ff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 1px solid #00d9ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s;
+            }
+
+            nav ul.active {
+                max-height: 400px;
+            }
+
+            nav li {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 120px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.2rem;
+            }
+
+            .hero-image {
+                flex: 0 0 250px;
+                margin-top: 2rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-text">LOADING...</div>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>PAULUS CALEP SANDRIA SAPUTRA</h1>
+            <h2>Informatics Student & Web Developer</h2>
+            <p>Mahasiswa Informatika dengan passion di bidang manajemen sistem, analisis data, dan pengembangan web. Berpengalaman dalam membangun solusi berbasis teknologi dengan semangat belajar yang tinggi.</p>
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+        <div class="hero-image">
+            <img src="foto.jpg" alt="Paulus Calep Sandria">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>ABOUT ME</h2>
+        <div class="about-content">
+            <p>Saya adalah mahasiswa aktif Program Studi Informatika di Universitas Pembangunan Nasional Veteran Jawa Timur dengan IPK 3.9/4.00. Memiliki ketertarikan mendalam di bidang manajemen sistem dan analisis data, serta berpengalaman dalam pengembangan dashboard monitoring menggunakan Microsoft Platform dan Google Platform.</p>
+            <p>Dengan pemahaman yang kuat dalam pengelolaan data sistematis dan pemantauan kinerja sistem, saya siap berkontribusi melalui solusi berbasis teknologi. Saya juga aktif sebagai freelance web developer dan asisten akademik, membantu mahasiswa dalam berbagai proyek teknologi dan informatika.</p>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>EDUCATION</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Universitas Pembangunan Nasional Veteran Jawa Timur</h3>
+                <div class="date">Agustus 2023 - Sekarang | Surabaya, Indonesia</div>
+                <p><strong>Undergraduate Informatics - IPK: 3.9/4.00</strong></p>
+                <ul>
+                    <li>Mata Kuliah: Arsitektur Komputer, Algoritma & Pemrograman, Pemrograman Web, Sistem Operasi, Kecerdasan Buatan, Basis Data, Machine Learning, dan lainnya</li>
+                    <li>Active in robotics club and faculty events</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>SMAN 2 Lamongan</h3>
+                <div class="date">Juli 2020 - Mei 2023 | Lamongan, Indonesia</div>
+                <p><strong>Ijazah Sekolah Menengah Atas</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>EXPERIENCE</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Freelance Web Developer</h3>
+                <div class="date">Agustus 2024 - Sekarang | Surabaya, Indonesia</div>
+                <ul>
+                    <li>Mengembangkan berbagai jenis website (profil, toko online, sistem informasi)</li>
+                    <li>Menggunakan HTML, CSS, JavaScript, Laravel, dan CodeIgniter</li>
+                    <li>Menerapkan responsive design untuk berbagai perangkat</li>
+                    <li>Mengelola database MySQL dengan fitur CRUD</li>
+                    <li>Melakukan pengujian dan debugging untuk performa optimal</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Freelance Asisten Akademik</h3>
+                <div class="date">Agustus 2023 - Sekarang | Surabaya, Indonesia</div>
+                <ul>
+                    <li>Membantu mahasiswa dalam menyusun laporan dan proyek akademik</li>
+                    <li>Merancang program dengan Python dan Java</li>
+                    <li>Membuat diagram UML, flowchart, dan dokumentasi teknis</li>
+                    <li>Menganalisis data penelitian dengan visualisasi</li>
+                    <li>Memberikan solusi teknis untuk sistem informasi dan database</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Ketua Divisi Perlombaan Futsal - FASILKOM FEAST</h3>
+                <div class="date">November 2024 - Januari 2025 | UPN Veteran Jawa Timur</div>
+                <ul>
+                    <li>Perencanaan dan pelaksanaan lomba futsal tingkat fakultas</li>
+                    <li>Mengatur teknis perlombaan dan koordinasi wasit</li>
+                    <li>Menciptakan suasana kompetitif dan sportif</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>SKILLS</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <ul>
+                    <li>Python</li>
+                    <li>PHP (Native)</li>
+                    <li>Java (Desktop)</li>
+                    <li>HTML & CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Frameworks & Tools</h3>
+                <ul>
+                    <li>Laravel</li>
+                    <li>NetBeans</li>
+                    <li>MySQL</li>
+                    <li>Git</li>
+                    <li>phpMyAdmin</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Data & ML</h3>
+                <ul>
+                    <li>CNN (Convolutional Neural Network)</li>
+                    <li>Optimizer Adam</li>
+                    <li>Data Analysis</li>
+                    <li>Data Visualization</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>Soft Skills</h3>
+                <ul>
+                    <li>Leadership</li>
+                    <li>Team Collaboration</li>
+                    <li>Problem Solving</li>
+                    <li>Time Management</li>
+                    <li>Effective Communication</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>PROJECTS</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>CNN Blood Cell Classification</h3>
+                <p>Implementasi Convolutional Neural Network untuk klasifikasi sel darah putih dengan optimizer Adam. Melibatkan preprocessing data, pelabelan citra, dan evaluasi performa model.</p>
+                <p class="project-tech">Tech: Python, CNN, TensorFlow</p>
+            </div>
+            <div class="project-card">
+                <h3>Florei Flower.co</h3>
+                <p>Website toko bunga dengan fitur katalog produk, pemesanan online, dan manajemen produk. Sistem backend untuk admin dan frontend untuk pengguna.</p>
+                <p class="project-tech">Tech: Native PHP, MySQL</p>
+            </div>
+            <div class="project-card">
+                <h3>Recyco Marketplace</h3>
+                <p>Platform marketplace untuk jual beli barang daur ulang dengan fitur autentikasi, dashboard penjual, dan pencarian produk menggunakan arsitektur MVC.</p>
+                <p class="project-tech">Tech: Laravel, MySQL, Blade</p>
+            </div>
+            <div class="project-card">
+                <h3>Sistem Administrasi Klinik Kartika</h3>
+                <p>Aplikasi desktop untuk mengelola data pasien, rekam medis, jadwal dokter, dan transaksi pembayaran dengan antarmuka user-friendly.</p>
+                <p class="project-tech">Tech: Java Desktop, NetBeans, MySQL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>CONTACT ME</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <strong>Email:</strong> <a href="mailto:andresaputraaa19@gmail.com">andresaputraaa19@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <strong>Phone:</strong> <a href="tel:087714061438">087714061438</a>
+            </div>
+            <div class="contact-item">
+                <strong>Location:</strong> Lamongan, Indonesia
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Paulus Calep Sandria Saputra. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
